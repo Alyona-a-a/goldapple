@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-gold">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="{% url 'product_list' %}">🍏 Золотое Яблоко</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Каталог</a></li>
+        {% if user.is_staff %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'product_create' %}">+ Добавить товар</a></li>
+        {% endif %}
+      </ul>
+      <form class="d-flex me-3" method="get" action="{% url 'product_list' %}">
+        <input class="form-control me-2" type="search" name="q" placeholder="Поиск" value="{{ request.GET.q }}">
+        <button class="btn btn-light" type="submit">Найти</button>
+      </form>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">{{ user.username }}</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{% url 'password_change' %}">Сменить пароль</a></li>
+            <li>
+              <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+                <button class="dropdown-item" type="submit">Выйти</button>
+              </form>
+            </li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Войти</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Регистрация</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

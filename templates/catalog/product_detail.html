@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ object.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    {% if object.image_url %}
+      <img src="{{ object.image_url }}" class="img-fluid rounded" alt="{{ object.title }}">
+    {% else %}
+      <div class="product-img d-flex align-items-center justify-content-center text-muted rounded">Нет фото</div>
+    {% endif %}
+  </div>
+  <div class="col-md-7">
+    <p class="text-muted mb-1">{{ object.brand }}{% if object.brand.country %} ({{ object.brand.country }}){% endif %} · {{ object.category }}</p>
+    <h1>{{ object.title }}</h1>
+    <p class="price fs-3">{{ object.price }} BYN</p>
+    <p>{{ object.description|linebreaks }}</p>
+
+    {% if object.volume %}<p><strong>Объём:</strong> {{ object.volume }}</p>{% endif %}
+    <p>
+      {% if object.stock > 0 %}<span class="badge bg-success">В наличии: {{ object.stock }} шт.</span>
+      {% else %}<span class="badge bg-secondary">Нет в наличии</span>{% endif %}
+    </p>
+    <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg">Назад в каталог</a>
+
+    {% if user.is_staff %}
+    <div class="mt-4">
+      <a href="{% url 'product_update' object.pk %}" class="btn btn-outline-primary">Редактировать</a>
+      <a href="{% url 'product_delete' object.pk %}" class="btn btn-outline-danger">Удалить</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
