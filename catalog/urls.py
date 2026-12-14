@@ -31,4 +31,7 @@ urlpatterns = [
         auth_views.password_reset_confirm,
         name="password-reset-confirm",
     ),
+    path("profile/", views.profile_view, name="profile"),
+    path("orders/", views.order_list, name="order-list"),
+    path("orders/create/", views.create_order, name="order-create"),
 ]

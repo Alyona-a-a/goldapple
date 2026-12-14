@@ -6,7 +6,7 @@ from .models import Category, Brand, Product
 from django.db.models.functions import Lower
 import json
 from .models import Favorite, Cart, CartItem
-
+from .models import Order, OrderItem
 
 
 def product_list(request):
@@ -147,89 +147,91 @@ def brand_list(request):
     return JsonResponse({"brands": list(brands)})
 
 
-
 @csrf_exempt
 def favorite_list(request):
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
-    favorites = Favorite.objects.filter(user=request.user).select_related('product')
+    favorites = Favorite.objects.filter(user=request.user).select_related("product")
     data = [
         {
-            'id': f.id,
-            'product_id': f.product.id,
-            'title': f.product.title,
-            'price': str(f.product.price),
+            "id": f.id,
+            "product_id": f.product.id,
+            "title": f.product.title,
+            "price": str(f.product.price),
         }
         for f in favorites
     ]
-    return JsonResponse({'favorites': data})
+    return JsonResponse({"favorites": data})
 
 
 @csrf_exempt
 def favorite_add(request, product_id):
-    if request.method != 'POST':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
     product = Product.objects.filter(id=product_id).first()
     if not product:
-        return JsonResponse({'error': 'Product not found'}, status=404)
+        return JsonResponse({"error": "Product not found"}, status=404)
 
-    favorite, created = Favorite.objects.get_or_create(user=request.user, product=product)
+    favorite, created = Favorite.objects.get_or_create(
+        user=request.user, product=product
+    )
     if created:
-        return JsonResponse({'message': 'Added to favorites'}, status=201)
-    return JsonResponse({'message': 'Already in favorites'}, status=200)
+        return JsonResponse({"message": "Added to favorites"}, status=201)
+    return JsonResponse({"message": "Already in favorites"}, status=200)
 
 
 @csrf_exempt
 def favorite_remove(request, product_id):
-    if request.method != 'DELETE':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    if request.method != "DELETE":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
-    deleted, _ = Favorite.objects.filter(user=request.user, product_id=product_id).delete()
+    deleted, _ = Favorite.objects.filter(
+        user=request.user, product_id=product_id
+    ).delete()
     if deleted:
-        return JsonResponse({'message': 'Removed from favorites'})
-    return JsonResponse({'error': 'Not found'}, status=404)
-
+        return JsonResponse({"message": "Removed from favorites"})
+    return JsonResponse({"error": "Not found"}, status=404)
 
 
 @csrf_exempt
 def cart_view(request):
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
     cart, _ = Cart.objects.get_or_create(user=request.user)
-    items = cart.items.select_related('product').all()
+    items = cart.items.select_related("product").all()
 
     data = [
         {
-            'id': item.id,
-            'product_id': item.product.id,
-            'title': item.product.title,
-            'price': str(item.product.price),
-            'quantity': item.quantity,
-            'total': str(item.product.price * item.quantity),
+            "id": item.id,
+            "product_id": item.product.id,
+            "title": item.product.title,
+            "price": str(item.product.price),
+            "quantity": item.quantity,
+            "total": str(item.product.price * item.quantity),
         }
         for item in items
     ]
     total_sum = sum(float(item.product.price) * item.quantity for item in items)
-    return JsonResponse({'items': data, 'total': str(total_sum)})
+    return JsonResponse({"items": data, "total": str(total_sum)})
 
 
 @csrf_exempt
 def cart_add(request, product_id):
-    if request.method != 'POST':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
     product = Product.objects.filter(id=product_id).first()
     if not product:
-        return JsonResponse({'error': 'Product not found'}, status=404)
+        return JsonResponse({"error": "Product not found"}, status=404)
 
     cart, _ = Cart.objects.get_or_create(user=request.user)
     item, created = CartItem.objects.get_or_create(cart=cart, product=product)
@@ -237,17 +239,91 @@ def cart_add(request, product_id):
         item.quantity += 1
         item.save()
 
-    return JsonResponse({'message': 'Added to cart'}, status=201)
+    return JsonResponse({"message": "Added to cart"}, status=201)
 
 
 @csrf_exempt
 def cart_remove(request, item_id):
-    if request.method != 'DELETE':
-        return JsonResponse({'error': 'Method not allowed'}, status=405)
+    if request.method != "DELETE":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
     if not request.user.is_authenticated:
-        return JsonResponse({'error': 'Login required'}, status=401)
+        return JsonResponse({"error": "Login required"}, status=401)
 
     deleted, _ = CartItem.objects.filter(id=item_id, cart__user=request.user).delete()
     if deleted:
-        return JsonResponse({'message': 'Removed from cart'})
-    return JsonResponse({'error': 'Not found'}, status=404)
+        return JsonResponse({"message": "Removed from cart"})
+    return JsonResponse({"error": "Not found"}, status=404)
+
+
+@csrf_exempt
+def profile_view(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Login required"}, status=401)
+
+    return JsonResponse(
+        {
+            "id": request.user.id,
+            "username": request.user.username,
+            "email": request.user.email,
+            "is_staff": request.user.is_staff,
+        }
+    )
+
+
+@csrf_exempt
+def order_list(request):
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Login required"}, status=401)
+
+    orders = Order.objects.filter(user=request.user).prefetch_related("items__product")
+    data = []
+    for order in orders:
+        items = [
+            {
+                "product_id": item.product.id,
+                "title": item.product.title,
+                "quantity": item.quantity,
+                "price": str(item.price),
+            }
+            for item in order.items.all()
+        ]
+        data.append(
+            {
+                "id": order.id,
+                "status": order.status,
+                "total": str(order.total),
+                "created_at": order.created_at.isoformat(),
+                "items": items,
+            }
+        )
+    return JsonResponse({"orders": data})
+
+
+@csrf_exempt
+def create_order(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "Method not allowed"}, status=405)
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "Login required"}, status=401)
+
+    cart = Cart.objects.filter(user=request.user).first()
+    if not cart or not cart.items.exists():
+        return JsonResponse({"error": "Cart is empty"}, status=400)
+
+    total = sum(item.product.price * item.quantity for item in cart.items.all())
+    order = Order.objects.create(user=request.user, total=total)
+
+    for item in cart.items.all():
+        OrderItem.objects.create(
+            order=order,
+            product=item.product,
+            quantity=item.quantity,
+            price=item.product.price,
+        )
+
+    cart.items.all().delete()
+
+    return JsonResponse(
+        {"message": "Order created", "order_id": order.id, "total": str(total)},
+        status=201,
+    )
