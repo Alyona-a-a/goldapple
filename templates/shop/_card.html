@@ -1,9 +1,11 @@
+{% load shop_tags %}
 <div class="col">
   <div class="card product-card h-100">
-    <a href="{% url 'shop:product_detail' p.pk %}" class="product-img">
-      {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.title }}" loading="lazy">
-      {% else %}<div class="img-placeholder"><i class="bi bi-image"></i></div>{% endif %}
-    </a>
+    {% product_image p as img %}
+  <a href="{% url 'shop:product_detail' p.pk %}" class="product-img">
+    {% if img %}<img src="{{ img }}" alt="{{ p.title }}" loading="lazy">
+    {% else %}<div class="img-placeholder"><i class="bi bi-image"></i></div>{% endif %}
+  </a>
     <div class="card-body d-flex flex-column">
       <div class="small text-muted">{{ p.brand.name }}</div>
       <a href="{% url 'shop:product_detail' p.pk %}" class="product-title">{{ p.title }}</a>

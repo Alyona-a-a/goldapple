@@ -1,4 +1,5 @@
 {% extends 'shop/base.html' %}
+{% load shop_tags %}
 {% block title %}{{ product.title }} — Золотое яблоко{% endblock %}
 {% block content %}
 <nav aria-label="breadcrumb"><ol class="breadcrumb">
@@ -9,7 +10,8 @@
 <div class="row g-4">
   <div class="col-md-5">
     <div class="detail-img">
-      {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.title }}">
+      {% product_image product as img %}
+      {% if img %}<img src="{{ img }}" alt="{{ product.title }}">
       {% else %}<div class="img-placeholder"><i class="bi bi-image"></i></div>{% endif %}
     </div>
   </div>
