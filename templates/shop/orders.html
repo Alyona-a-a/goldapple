@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block title %}Мои заказы{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Мои заказы</h1>
+{% for o in orders %}
+<div class="card order-card mb-3">
+  <div class="card-header d-flex justify-content-between flex-wrap gap-2">
+    <strong>Заказ №{{ o.id }}</strong>
+    <span class="text-muted">{{ o.created_at|date:"d.m.Y H:i" }}</span>
+    <span class="badge badge-gold">{{ o.get_status_display }}</span>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for i in o.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ i.product.title }} × {{ i.quantity }}</span><span>{{ i.price|floatformat:"-2" }} ₽</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="card-footer text-end fw-semibold">Итого: {{ o.total|floatformat:"-2" }} ₽</div>
+</div>
+{% empty %}
+<div class="empty-state text-center py-5"><i class="bi bi-receipt display-4"></i>
+  <p class="mt-3">Заказов пока нет.</p><a class="btn btn-gold" href="{% url 'shop:product_list' %}">В каталог</a></div>
+{% endfor %}
+{% endblock %}

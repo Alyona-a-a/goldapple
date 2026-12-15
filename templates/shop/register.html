@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+  <h1 class="h3 mb-4">Регистрация</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'shop/_form_fields.html' %}
+    <button class="btn btn-gold w-100">Создать аккаунт</button>
+  </form>
+  <p class="text-center mt-3 mb-0">Уже есть аккаунт? <a href="{% url 'shop:login' %}">Войти</a></p>
+</div>
+{% endblock %}
