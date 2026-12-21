@@ -7,6 +7,9 @@ from django.db.models.functions import Lower
 import json
 from .models import Favorite, Cart, CartItem
 from .models import Order, OrderItem
+from decimal import Decimal, InvalidOperation
+from django.db import transaction
+from django.db.models import F, ProtectedError
 
 
 def product_list(request):
