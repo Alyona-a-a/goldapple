@@ -43,7 +43,7 @@ class ProductForm(StyledMixin, forms.ModelForm):
             "title": "Название",
             "brand": "Бренд",
             "category": "Категория",
-            "price": "Цена, ₽",
+            "price": "Цена, Br",
             "stock": "Количество на складе",
             "volume": "Объём / вес",
             "image_url": "Ссылка на фото",

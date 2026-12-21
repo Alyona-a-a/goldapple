@@ -12,11 +12,11 @@
   <ul class="list-group list-group-flush">
     {% for i in o.items.all %}
     <li class="list-group-item d-flex justify-content-between">
-      <span>{{ i.product.title }} × {{ i.quantity }}</span><span>{{ i.price|floatformat:"-2" }} ₽</span>
+      <span>{{ i.product.title }} × {{ i.quantity }}</span><span>{{ i.price|floatformat:"-2" }} Br</span>
     </li>
     {% endfor %}
   </ul>
-  <div class="card-footer text-end fw-semibold">Итого: {{ o.total|floatformat:"-2" }} ₽</div>
+  <div class="card-footer text-end fw-semibold">Итого: {{ o.total|floatformat:"-2" }} Br</div>
 </div>
 {% empty %}
 <div class="empty-state text-center py-5"><i class="bi bi-receipt display-4"></i>

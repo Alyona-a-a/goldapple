@@ -19,7 +19,7 @@
     <div class="text-muted">{{ product.brand.name }}{% if product.brand.country %} · {{ product.brand.country }}{% endif %}</div>
     <h1 class="h3">{{ product.title }}</h1>
     {% if product.volume %}<div class="text-muted mb-2">{{ product.volume }}</div>{% endif %}
-    <div class="price price-lg my-3">{{ product.price|floatformat:"-2" }} ₽</div>
+    <div class="price price-lg my-3">{{ product.price|floatformat:"-2" }} Br</div>
     <p>{% if product.stock > 0 %}<span class="badge badge-gold">В наличии: {{ product.stock }} шт.</span>{% else %}<span class="badge text-bg-secondary">Нет в наличии</span>{% endif %}</p>
     <p class="mb-4">{{ product.description|default:"Описание пока не добавлено."|linebreaksbr }}</p>
 
