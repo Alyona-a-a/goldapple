@@ -1,6 +1,8 @@
 from decimal import Decimal, InvalidOperation
 
 from django.contrib import messages
+from django.db.models import ProtectedError
+from django.shortcuts import redirect
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import UserPassesTestMixin
@@ -76,7 +78,6 @@ class ProductListView(ListView):
 
         q = g.get("q", "").strip().lower()
         if q:
-            # SQLite не умеет искать без учёта регистра для кириллицы, поэтому ищем в Python
             rows = qs.values_list("id", "title", "brand__name", "category__name")
             ids = [pid for pid, t, b, c in rows if q in f"{t} {b} {c}".lower()]
             qs = qs.filter(id__in=ids)
@@ -136,8 +137,13 @@ class ProductDeleteView(StaffRequiredMixin, DeleteView):
     success_url = reverse_lazy("shop:product_list")
 
     def form_valid(self, form):
+        try:
+            response = super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, "Нельзя удалить: товар есть в заказах.")
+            return redirect("shop:product_list")
         messages.success(self.request, "Товар удалён.")
-        return super().form_valid(form)
+        return response
 
 
 # ---------- вход и регистрация ----------
@@ -242,8 +248,6 @@ def cart_remove(request, item_id):
     return redirect("shop:cart")
 
 
-@login_required
-@require_POST
 @login_required
 @require_POST
 def checkout(request):

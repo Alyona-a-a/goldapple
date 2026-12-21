@@ -37,7 +37,8 @@ class Product(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True, null=True)
     updated_at = models.DateTimeField(auto_now=True, null=True)
-
+    class Meta:
+        ordering = ["-id"]
     def __str__(self):
         return self.title
 
@@ -68,7 +69,8 @@ class CartItem(models.Model):
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     quantity = models.PositiveIntegerField(default=1)
-
+    class Meta:
+        unique_together = ("cart", "product")
     def __str__(self):
         return f"{self.product.title} x {self.quantity}"
 
@@ -84,7 +86,8 @@ class Order(models.Model):
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="new")
     created_at = models.DateTimeField(auto_now_add=True)
     total = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-
+    class Meta:
+        ordering = ["-id"]
     def __str__(self):
         return f"Order #{self.id} by {self.user.username}"
 
