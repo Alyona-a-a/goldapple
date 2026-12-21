@@ -18,6 +18,12 @@ from catalog.models import (Brand, Cart, CartItem, Category, Favorite, Order,
 
 from .forms import LoginForm, ProductForm, RegisterForm
 
+from django.db.models import F
+
+
+class OutOfStock(Exception):
+    pass
+
 
 def _fav_ids(user):
     if not user.is_authenticated:
@@ -238,28 +244,35 @@ def cart_remove(request, item_id):
 
 @login_required
 @require_POST
+@login_required
+@require_POST
 def checkout(request):
     cart = Cart.objects.filter(user=request.user).first()
     items = list(cart.items.select_related("product")) if cart else []
     if not items:
         messages.error(request, "Корзина пуста.")
         return redirect("shop:cart")
-    for i in items:
-        if i.quantity > i.product.stock:
-            messages.error(
-                request, f"«{i.product.title}»: доступно только {i.product.stock} шт.")
-            return redirect("shop:cart")
-    with transaction.atomic():
-        order = Order.objects.create(
-            user=request.user,
-            total=sum((i.product.price * i.quantity for i in items), Decimal("0")),
-        )
-        OrderItem.objects.bulk_create([
-            OrderItem(order=order, product=i.product,
-                      quantity=i.quantity, price=i.product.price)
-            for i in items
-        ])
-        cart.items.all().delete()
+    try:
+        with transaction.atomic():
+            for i in items:
+                updated = Product.objects.filter(
+                    pk=i.product_id, stock__gte=i.quantity
+                ).update(stock=F("stock") - i.quantity)
+                if not updated:
+                    raise OutOfStock(i.product.title)
+            order = Order.objects.create(
+                user=request.user,
+                total=sum((i.product.price * i.quantity for i in items), Decimal("0")),
+            )
+            OrderItem.objects.bulk_create([
+                OrderItem(order=order, product=i.product,
+                          quantity=i.quantity, price=i.product.price)
+                for i in items
+            ])
+            cart.items.all().delete()
+    except OutOfStock as e:
+        messages.error(request, f"«{e}»: товара недостаточно на складе.")
+        return redirect("shop:cart")
     messages.success(request, f"Заказ №{order.id} оформлен.")
     return redirect("shop:orders")
 
