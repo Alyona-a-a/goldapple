@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}{% if object %}Редактирование{% else %}Новый товар{% endif %}{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+  <h1 class="h3 mb-4">{% if object %}Редактирование товара{% else %}Новый товар{% endif %}</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'shop/_form_fields.html' %}
+    <button class="btn btn-gold">Сохранить</button>
+    <a class="btn btn-outline-secondary" href="{% url 'shop:product_list' %}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

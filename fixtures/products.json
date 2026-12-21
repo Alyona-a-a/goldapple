@@ -1,0 +1,144 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Парфюмерия",
+    "slug": null
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Уход за лицом",
+    "slug": null
+  }
+},
+{
+  "model": "catalog.brand",
+  "pk": 1,
+  "fields": {
+    "name": "Chanel",
+    "slug": null,
+    "country": "Франция"
+  }
+},
+{
+  "model": "catalog.brand",
+  "pk": 2,
+  "fields": {
+    "name": "Dior",
+    "slug": null,
+    "country": "Франция"
+  }
+},
+{
+  "model": "catalog.brand",
+  "pk": 4,
+  "fields": {
+    "name": "AXIS-Y",
+    "slug": null,
+    "country": ""
+  }
+},
+{
+  "model": "catalog.brand",
+  "pk": 5,
+  "fields": {
+    "name": "Mamonde",
+    "slug": null,
+    "country": ""
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "title": "Chance Eau Tendre",
+    "slug": null,
+    "description": "Цветочно-фруктовый аромат",
+    "price": "14500.00",
+    "stock": 15,
+    "volume": "",
+    "image_url": "",
+    "category": 1,
+    "brand": 1,
+    "created_by": null,
+    "created_at": "2026-12-14T08:00:48.026Z",
+    "updated_at": "2026-12-14T08:00:48.026Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "title": "Miss Dior",
+    "slug": null,
+    "description": "Цветочный аромат",
+    "price": "13200.00",
+    "stock": 10,
+    "volume": "",
+    "image_url": "",
+    "category": 1,
+    "brand": 2,
+    "created_by": null,
+    "created_at": "2026-12-14T08:00:48.037Z",
+    "updated_at": "2026-12-14T08:00:48.037Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "title": "Mugwort Pore Clarifying Wash Off Pack",
+    "slug": null,
+    "description": "Очищающая и успокаивающая маска для лица.",
+    "price": "2199.54",
+    "stock": 35,
+    "volume": "100",
+    "image_url": "https://shigami.ru/upload/iblock/07a/kg9s67tgk413w3odc3vw3krgwkphq3ss.jpg",
+    "category": 2,
+    "brand": 4,
+    "created_by": null,
+    "created_at": "2026-12-18T22:29:00.210Z",
+    "updated_at": "2026-12-18T22:29:31.738Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "title": "Biome Ultimate Indulging Cream",
+    "slug": null,
+    "description": "",
+    "price": "2322.00",
+    "stock": 21,
+    "volume": "55",
+    "image_url": "https://avatars.mds.yandex.net/i?id=746bbf4c642e075179fa5f59a69c4b32_l-3028607-images-thumbs&n=13",
+    "category": 2,
+    "brand": 4,
+    "created_by": null,
+    "created_at": "2026-12-18T22:33:46.590Z",
+    "updated_at": "2026-12-18T22:33:46.590Z"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "title": "Calming Shot",
+    "slug": null,
+    "description": "Успокаивающая сыворотка для лица",
+    "price": "2210.00",
+    "stock": 31,
+    "volume": "",
+    "image_url": "https://ir.ozone.ru/s3/multimedia-1-4/13888331212.jpg",
+    "category": 2,
+    "brand": 5,
+    "created_by": null,
+    "created_at": "2026-12-18T22:40:36.797Z",
+    "updated_at": "2026-12-18T22:40:36.797Z"
+  }
+}
+]

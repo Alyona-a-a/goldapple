@@ -1,0 +1,5 @@
+.navbar-gold { background-color: #b8860b; }
+.product-card { transition: transform .15s, box-shadow .15s; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.product-img { height: 220px; object-fit: contain; background: #fafafa; }
+.price { color: #b8860b; font-weight: 700; font-size: 1.2rem; }

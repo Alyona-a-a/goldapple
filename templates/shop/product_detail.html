@@ -1,0 +1,51 @@
+{% extends 'shop/base.html' %}
+{% load shop_tags %}
+{% block title %}{{ product.title }} — Золотое яблоко{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}">Каталог</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'shop:product_list' %}?category={{ product.category_id }}">{{ product.category.name }}</a></li>
+  <li class="breadcrumb-item active">{{ product.title }}</li>
+</ol></nav>
+<div class="row g-4">
+  <div class="col-md-5">
+    <div class="detail-img">
+      {% product_image product as img %}
+      {% if img %}<img src="{{ img }}" alt="{{ product.title }}">
+      {% else %}<div class="img-placeholder"><i class="bi bi-image"></i></div>{% endif %}
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="text-muted">{{ product.brand.name }}{% if product.brand.country %} · {{ product.brand.country }}{% endif %}</div>
+    <h1 class="h3">{{ product.title }}</h1>
+    {% if product.volume %}<div class="text-muted mb-2">{{ product.volume }}</div>{% endif %}
+    <div class="price price-lg my-3">{{ product.price|floatformat:"-2" }} ₽</div>
+    <p>{% if product.stock > 0 %}<span class="badge badge-gold">В наличии: {{ product.stock }} шт.</span>{% else %}<span class="badge text-bg-secondary">Нет в наличии</span>{% endif %}</p>
+    <p class="mb-4">{{ product.description|default:"Описание пока не добавлено."|linebreaksbr }}</p>
+
+    {% if user.is_authenticated %}
+    <div class="d-flex flex-wrap gap-2">
+      {% if product.stock > 0 %}
+      <form method="post" action="{% url 'shop:cart_add' product.pk %}" class="d-flex gap-2">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control qty">
+        <button class="btn btn-gold"><i class="bi bi-bag-plus"></i> В корзину</button>
+      </form>
+      {% endif %}
+      <form method="post" action="{% url 'shop:favorite_toggle' product.pk %}">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn btn-outline-gold"><i class="bi {% if is_fav %}bi-heart-fill text-danger{% else %}bi-heart{% endif %}"></i> {% if is_fav %}В избранном{% else %}В избранное{% endif %}</button>
+      </form>
+    </div>
+    {% else %}
+    <a class="btn btn-gold" href="{% url 'shop:login' %}?next={{ request.get_full_path|urlencode }}">Войдите, чтобы купить</a>
+    {% endif %}
+
+    {% if user.is_staff %}
+    <hr>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'shop:product_update' product.pk %}">Редактировать</a>
+    <a class="btn btn-sm btn-outline-danger" href="{% url 'shop:product_delete' product.pk %}">Удалить</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
