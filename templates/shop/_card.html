@@ -11,7 +11,7 @@
       <a href="{% url 'shop:product_detail' p.pk %}" class="product-title">{{ p.title }}</a>
       {% if p.volume %}<div class="small text-muted">{{ p.volume }}</div>{% endif %}
       <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
-        <span class="price">{{ p.price|floatformat:"-2" }} ₽</span>
+        <span class="price">{{ p.price|floatformat:"-2" }} Br</span>
         {% if user.is_authenticated %}
         <div class="d-flex gap-1">
           <form method="post" action="{% url 'shop:favorite_toggle' p.pk %}">

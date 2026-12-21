@@ -11,7 +11,7 @@
   <tr>
     <td><a href="{% url 'shop:product_detail' r.item.product.pk %}" class="product-title">{{ r.item.product.title }}</a>
         <div class="small text-muted">{{ r.item.product.brand.name }}</div></td>
-    <td>{{ r.item.product.price|floatformat:"-2" }} ₽</td>
+    <td>{{ r.item.product.price|floatformat:"-2" }} Br</td>
     <td>
       <form method="post" action="{% url 'shop:cart_update' r.item.pk %}" class="d-flex gap-1">
         {% csrf_token %}
@@ -19,7 +19,7 @@
         <button class="btn btn-sm btn-outline-gold" title="Обновить"><i class="bi bi-arrow-repeat"></i></button>
       </form>
     </td>
-    <td class="fw-semibold">{{ r.sum|floatformat:"-2" }} ₽</td>
+    <td class="fw-semibold">{{ r.sum|floatformat:"-2" }} Br</td>
     <td>
       <form method="post" action="{% url 'shop:cart_remove' r.item.pk %}">{% csrf_token %}
         <button class="btn btn-sm btn-icon" title="Удалить"><i class="bi bi-trash"></i></button></form>
@@ -30,7 +30,7 @@
 </table>
 </div>
 <div class="d-flex justify-content-end align-items-center gap-4 mt-3">
-  <div class="h4 mb-0">Итого: <span class="price">{{ total|floatformat:"-2" }} ₽</span></div>
+  <div class="h4 mb-0">Итого: <span class="price">{{ total|floatformat:"-2" }} Br</span></div>
   <form method="post" action="{% url 'shop:checkout' %}">{% csrf_token %}<button class="btn btn-gold btn-lg">Оформить заказ</button></form>
 </div>
 {% else %}
